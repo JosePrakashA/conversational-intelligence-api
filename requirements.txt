@@ -21,6 +21,8 @@ rank-bm25
 pymupdf
 python-docx
 openpyxl
+pandas
+pillow
 tabulate
 # paddleocr/paddlepaddle deliberately excluded - moved out of this service (see
 # app/utils/ingest_files.py's optional `ocr` import) since they cost ~350MB RAM just

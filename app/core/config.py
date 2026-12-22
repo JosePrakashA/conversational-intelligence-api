@@ -16,10 +16,12 @@ REFRESH_TOKEN_EXPIRE_DAYS = int(os.getenv("REFRESH_TOKEN_EXPIRE_DAYS", "7"))
 ADMIN_EMAIL = os.getenv("ADMIN_EMAIL")
 ADMIN_PASSWORD = os.getenv("ADMIN_PASSWORD")
 
-# FRONTEND_ORIGIN = os.getenv("FRONTEND_ORIGIN", "http://localhost:5173")
-# No trailing slash - CORSMiddleware does an exact match against the browser's
-# Origin header, which never has one (https://host, not https://host/).
-FRONTEND_ORIGIN = os.getenv("FRONTEND_ORIGIN", "https://langgraph-training.vercel.app")
+# Comma-separated list supported so both production and preview Vercel origins work.
+# Trailing slashes are stripped because CORSMiddleware does an exact match against
+# the browser's Origin header, which never includes one.
+_raw_frontend_origins = os.getenv("FRONTEND_ORIGIN", "https://langgraph-training.vercel.app")
+FRONTEND_ORIGINS = [o.strip().rstrip("/") for o in _raw_frontend_origins.split(",") if o.strip()]
+FRONTEND_ORIGIN = FRONTEND_ORIGINS[0] if FRONTEND_ORIGINS else ""
 
 REFRESH_COOKIE_NAME = "refresh_token"
 
