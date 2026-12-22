@@ -1,0 +1,50 @@
+langgraph>=0.2.0
+langchain>=0.3.0
+langchain-community>=0.3.0
+langchain-ollama>=0.2.0
+langchain-mongodb>=0.1.0
+pymongo>=4.6.0
+sentence-transformers>=3.0.0
+huggingface-hub>=0.24.0
+transformers>=4.45.0
+torch>=2.3.0
+fastapi
+uvicorn[standard]
+langchain-groq
+google-genai
+anthropic
+pyyaml
+python-dotenv
+streamlit
+requests
+rank-bm25
+pymupdf
+python-docx
+openpyxl
+tabulate
+# paddleocr/paddlepaddle deliberately excluded - moved out of this service (see
+# app/utils/ingest_files.py's optional `ocr` import) since they cost ~350MB RAM just
+# to load. Only add them back if this service itself needs to run image OCR again.
+presidio-analyzer
+cryptography
+pyjwt
+bcrypt
+email-validator
+sqlalchemy
+psycopg2-binary
+pymysql
+pyodbc
+pytest
+pytest-asyncio
+mongomock
+# sentence-transformers/transformers/torch are only actually loaded into memory if
+# RERANKER_ENABLED=true (config.py) or EMBEDDING_PROVIDER=local - both lazy-imported,
+# so a memory-constrained deployment can leave them installed but unused (Oracle Free
+# Tier's 1GB instances, for example, should run with both left at their defaults:
+# RERANKER_ENABLED unset/false, EMBEDDING_PROVIDER=hf_api or gemini).
+#
+# after install, download the spaCy NER model presidio-analyzer needs (en_core_web_sm,
+# not md/lg - Presidio only reads doc.ents/token.lemma_, see guardrails.py's
+# _get_analyzer, so the smaller model's lower NER accuracy is an acceptable tradeoff
+# for ~40MB less RAM):
+#   python -m spacy download en_core_web_sm
